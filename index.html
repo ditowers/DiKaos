@@ -1187,6 +1187,13 @@ Eso no me lo esperaba.` },
                 ]
             });
             document.title = t.name + ' — DiTowers · DiKaos';
+            // Safari iOS usa el apple-touch-icon/favicon como portada en Now Playing/CarPlay
+            const iconHref = abs(base + '-512.png');
+            ['apple-touch-icon', 'icon'].forEach(rel => {
+                let link = document.querySelector('link[rel="' + rel + '"]');
+                if (!link) { link = document.createElement('link'); link.rel = rel; document.head.appendChild(link); }
+                link.href = iconHref;
+            });
             updatePositionState();
         }
 
