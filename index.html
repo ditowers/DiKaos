@@ -1169,12 +1169,30 @@ Eso no me lo esperaba.` },
         function updateMediaSession() {
             if (!('mediaSession' in navigator) || currentIndex < 0) return;
             const t = tracks[currentIndex];
+            // CarPlay/iOS: artwork con URL absoluta y tamaño real
+            const art = new URL(t.cover, window.location.href).href;
             navigator.mediaSession.metadata = new MediaMetadata({
                 title: t.name,
-                artist: t.artist,
+                artist: 'DiTowers',
                 album: 'DiKaos',
-                artwork: [{ src: t.cover, sizes: '512x512', type: 'image/jpeg' }]
+                artwork: [
+                    { src: art, sizes: '1080x1080', type: 'image/jpeg' },
+                    { src: art, sizes: '512x512', type: 'image/jpeg' }
+                ]
             });
+            updatePositionState();
+        }
+
+        function updatePositionState() {
+            if (!('mediaSession' in navigator) || !('setPositionState' in navigator.mediaSession)) return;
+            if (!audio.duration || !isFinite(audio.duration)) return;
+            try {
+                navigator.mediaSession.setPositionState({
+                    duration: audio.duration,
+                    playbackRate: audio.playbackRate || 1,
+                    position: Math.min(audio.currentTime || 0, audio.duration)
+                });
+            } catch (e) { /* noop */ }
         }
 
         function prefetchNext() {
@@ -1280,7 +1298,10 @@ Eso no me lo esperaba.` },
         }
 
         // --- Eventos del audio: única fuente de verdad ---
-        audio.addEventListener('loadedmetadata', render);
+        audio.addEventListener('loadedmetadata', () => { render(); updateMediaSession(); });
+        audio.addEventListener('play', () => { updateMediaSession(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+        audio.addEventListener('pause', () => { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; updatePositionState(); });
+        audio.addEventListener('seeked', updatePositionState);
         audio.addEventListener('durationchange', render);
         audio.addEventListener('timeupdate', render);
         audio.addEventListener('play', () => {
@@ -1401,6 +1422,9 @@ Eso no me lo esperaba.` },
             navigator.mediaSession.setActionHandler('pause', () => audio.pause());
             navigator.mediaSession.setActionHandler('previoustrack', prevTrack);
             navigator.mediaSession.setActionHandler('nexttrack', () => nextTrack(false));
+            try { navigator.mediaSession.setActionHandler('seekto', (d) => { if (d.seekTime != null) { audio.currentTime = d.seekTime; updatePositionState(); } }); } catch (e) {}
+            try { navigator.mediaSession.setActionHandler('seekbackward', (d) => { audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10)); }); } catch (e) {}
+            try { navigator.mediaSession.setActionHandler('seekforward', (d) => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (d.seekOffset || 10)); }); } catch (e) {}
         }
 
         // ===== NEWSLETTER FORM =====
