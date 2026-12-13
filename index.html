@@ -235,6 +235,31 @@
 
         .track-row.soon { cursor: default; }
         .track-row.soon:hover { background: transparent; }
+
+        /* Letra desplegable por track */
+        .lyrics-btn {
+            flex-shrink: 0;
+            font: inherit; font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--accent);
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+        .lyrics-btn:hover { border-color: var(--accent); }
+        .lyrics-panel {
+            display: none;
+            padding: 16px 18px 20px 48px;
+            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+        .lyrics-panel.open { display: block; }
         .track-row.soon .track-name,
         .track-row.soon .track-num { color: var(--ink-faint); }
         .soon-label {
@@ -600,10 +625,10 @@
         <section class="project">
             <img class="project-cover" src="cover.jpg" alt="Sunshine Mimosa — portada del proyecto">
             <div class="project-info">
-                <div class="project-kicker">Proyecto</div>
+                <div class="project-kicker">KAOS · Ponce · 19 de diciembre</div>
                 <h1 class="project-title">Sunshine Mimosa</h1>
                 <div class="project-artist">DiTowers</div>
-                <div class="project-meta">4 tracks</div>
+                <div class="project-meta">Setlist en vivo · 5 temas</div>
                 <p class="project-desc">¿Ready pa' mi set en KAOS? Aquí los temas que estaré cantando. ¡Apréndanselos!</p>
                 <div class="social-row" aria-label="Sígueme en">
                     <a class="social-btn ig" href="https://www.instagram.com/ditowerspr/" target="_blank" rel="noopener" aria-label="Instagram de DiTowers">
@@ -744,11 +769,188 @@
     <script>
         // ===== DATOS DE TRACKS (estructurado) =====
         // Para activar un track "soon": pon su src y quita soon:true. Nada más.
+        // ===== SETLIST KAOS (19 dic) =====
         const tracks = [
-            { src: 'track1_como_fue.mp3',       name: 'Como Fue Bb?',    artist: 'DiTowers', tag: 'Preview 30s', durLabel: '0:30', cover: 'cover-como-fue.jpg' },
-            { src: 'track2_sunshine.mp3',       name: 'Sunshine Mimosa', artist: 'DiTowers', tag: 'Preview 30s', durLabel: '0:30', cover: 'cover-sunshine-mimosa.jpg' },
-            { src: 'track3_termine.mp3',        name: 'Terminé Así',     artist: 'DiTowers', tag: 'Preview 30s', durLabel: '0:30', cover: 'cover-termine-asi.jpg' },
-            { src: 'track4_no_me_lo_esperaba.mp3', name: 'No Me Lo Esperaba', artist: 'DiTowers', tag: '', durLabel: '2:24', cover: 'cover-no-me-lo-esperaba.jpg' }
+            { src: 'kaos-1-tu-fanatico.mp3', name: 'Tu Fanático', artist: 'DiTowers', durLabel: '2:28', cover: 'cover.jpg', lyrics: `Luna, yo soy tu fanático
+De lejos estoy admirando
+Siempre que subes algo
+Mi mensaje es automático
+Para un buen espectador
+Siempre llega lo mejor
+Por eso soy tu fanático
+De lejos estoy admirando
+Siempre que subes algo
+Mi mensaje es automático
+Luna, vuelvo y te repito
+Todo lo que ya te he escrito
+Porque yo soy tu fanático
+
+Qué bonita anda ella
+Cara de diosa y el cuerpo de una sirena
+Es una luna pero brilla como una estrella
+Busco una como bella
+Como príncipe sin doncella
+Lo siento pero ninguna te va a igualar
+Contigo yo quiero viajar
+En to' mi story postearte
+Tú solo dime dónde tú estás pa' llegar
+Contigo quiero progresar
+Y mil sonrisas regalar
+
+Hoy te he dicho fanático
+De lejos estoy admirando
+Siempre que subes algo
+Mi mensaje es automático
+Para un buen espectador
+Siempre llega lo mejor
+Por eso soy tu fanático
+De lejos estoy admirando
+Siempre que subes algo
+Mi mensaje es automático
+Luna, vuelvo y te repito
+Todo lo que ya te he escrito
+Porque yo soy tu fanático
+
+Sí, baby, yo soy tu fanático
+Sí, baby, yo soy tu fanático
+Dime, baby
+Atentamente, tu fanático` },
+            { src: 'kaos-2-sunshine-mimosa.mp3', name: 'Sunshine Mimosa', artist: 'DiTowers', durLabel: '2:43', cover: 'cover-sunshine-mimosa.jpg', lyrics: `Contigo se siente cabrón, baby, si supieras
+Todo que tú me gustas, baby, si supieras
+Porque contigo siento
+Lo que hace tiempo no sentía
+Lo mejor es que yo lo presentía
+Ahora que pienso cómo lo hacía
+¿Quién diría que me iba a gustar?
+Cómo lo hicimos lento y sin parar
+Ahora que lo pienso
+Mami, fue el momento
+De ser la que no sabe
+Pero siente lo mismo, yeah
+
+Comenzamos en la playa conversando de la vida
+Solo en la calzada mirando toda la orilla
+El brillo de tus ojos me tiene a punto de un infarto
+No lo tomes a mal, pero en verdad no aguanto
+Por querer besarte yo me desenfoco
+Desde que me miras que a mí me patina el coco
+Qué rico se sentía cuando yo contigo choco
+Porque hablando claro, que tú me tienes loco
+Y yo siento un montón de cosas por ti
+Y yo siento hasta contento
+Muriendo por dentro
+
+Yo sabía que me iba a gustar
+Cómo lo hicimos lento y sin parar
+Ahora que lo pienso
+Mami, fue el momento
+De ser la que no sabe
+Pero siente lo mismo, yeah
+
+D-Towers, baby
+Tú sabes que te pasas, baby
+Como tú no hay una sola` },
+            { src: 'kaos-3-meta.mp3', name: 'Meta', artist: 'DiTowers', durLabel: '2:41', cover: 'cover.jpg', lyrics: `Me encanta cómo me seduce
+Se vuelve diabla si apago las luces
+Me dice ponte las metas y la bellaquita se luce
+Jura que soy yo el mejor que se lo puse
+Conmigo siempre está winning, mami, tú nunca te luces
+
+Me tienes loco de mirarte
+Tocándote desde la cama
+Tú lo que haces es hechizarme
+Pa' que estés chingando hasta las 3 de la mañana
+Con esa curva voy a estrellarme
+Drifiando dentro tuyo porque me da la gana
+Tú tienes truque y voy a enseñarte
+Que en la calle eres buena, pero bien puta en la cama
+
+Mami, yo soy tu fanático
+Le gusta que le meta a capela sin el plástico
+Me dice papi dame duro con el látigo
+Por eso es que se la aplico
+La dejo mojá' y temblando
+Más de bien y lo volvemos a hacer
+Si empezamos a las 12, terminamos al amanecer
+Llama todos los jueves pa' repetir como un TBT
+
+Por eso es que me encanta cómo me seduce
+Se vuelve diabla si apago las luces
+Me dice ponte las metas y la bellaquita se luce
+Grita que soy yo el mejor que se lo puse
+Conmigo siempre está winning, mami
+
+Me dice que le encanta cómo se lo pongo
+Por eso siempre llamo cuando necesita
+A nombre tuyo, mami, siempre yo compongo
+Pensando en lo que hicimos en la primera cita
+Que te busqué, tú te montaste y la ropa quitaste
+Yo te toqué y rápidamente el asiento mojaste
+Yo le bajé, te la apliqué, te lo buscaste
+
+Me tienes loco de mirarte
+Tocándote desde la cama
+Tú lo que haces es hechizarme
+Pa' que estés chingando hasta las 3 de la mañana
+Con esa curva voy a estrellarme
+Drifiando dentro tuyo porque me da la gana
+Tú tienes truque y voy a enseñarte
+Que en la calle eres buena, pero bien puta en la cama
+
+DiTowers, baby
+En la calle eres buenísima, pero bien puta en la cama
+Cuando te pongas bien puta me llamas
+Porque esa noche amanece por tu cama` },
+            { src: 'kaos-4-no-me-lo-esperaba.mp3', name: 'No Me Lo Esperaba', artist: 'DiTowers', durLabel: '2:24', cover: 'cover-no-me-lo-esperaba.jpg', lyrics: `Seguiste como si nada
+Eso no me lo esperaba
+Ni una explicación me diste
+Más tú solo te fuiste
+Después de lo que conmigo tú construiste
+En pacatitas perdiste
+Ni razones me diste
+Ahora otra en tu cama a ti te desviste
+Y no, eso no me lo esperaba
+Tú solo te fuiste
+Seguiste como si nada
+Eso no me lo esperaba
+Tú solo te fuiste, te fuiste
+
+Te acuerdas que me jodí todos los días
+No vuelvas ahora que estoy en la mía
+Lo más cabrón es que mami me decía
+Que si tú cambiabas de una volverías
+Lo triste es que pensé que no pasaría
+Y ahora tú me dices que se va, debería
+Llegar a mi cama pa' hacer suciedad
+Hace tiempo no sé nada de ti
+Y ahora dices que quieres verme
+Porque tienes que pasar a ser
+Siempre caigo en tu juego y te digo que sé
+
+Ni una explicación me diste
+Ma', tú solo te fuiste
+Después de lo que conmigo tú construiste
+En pacatitas perdiste
+Ni razones me diste
+Ahora otra en tu cama a ti te desviste
+Y no, eso no me lo esperaba
+Tú solo te fuiste
+Seguiste como si nada
+Eso no me lo esperaba
+Tú solo te fuiste
+
+Ya no quiero, porque te fuiste
+Yo no quiero saber más de ti
+Pasaron noches esperando por ti
+Y ahora que yo estoy bien
+Tú quieres estar aquí
+Esa no era, baby
+Yo soy pa' siempre, no es pa' un ratito
+No voy a seguir perdiendo mi tiempo detrás de ti
+Pero no te voy a negar que
+No me lo esperaba
+D-Towers, baby` },
+            { src: 'kaos-5-piensas-volver.mp3', name: 'Piensas Volver', artist: 'DiTowers', durLabel: '1:48', cover: 'cover.jpg' }
         ];
 
         // ===== RENDER DE LA LISTA =====
@@ -769,9 +971,23 @@
                 '<span class="track-num"><span class="num-text">' + num + '</span><span class="eq"><i></i><i></i><i></i></span></span>' +
                 (t.soon ? '<img class="track-thumb" src="' + t.cover + '" alt="">' : '') +
                 '<div class="track-main"><div class="track-name">' + t.name + '</div><div class="track-sub">' + t.artist + '</div></div>' +
+                (t.lyrics ? '<button class="lyrics-btn" type="button" aria-expanded="false">Letra</button>' : '') +
                 (t.soon ? '<span class="soon-label">Próximamente</span>'
                         : '<span class="track-right">' + t.durLabel + '</span>');
             tracklistEl.appendChild(row);
+            if (t.lyrics) {
+                const panel = document.createElement('div');
+                panel.className = 'lyrics-panel';
+                panel.textContent = t.lyrics;
+                tracklistEl.appendChild(panel);
+                const btn = row.querySelector('.lyrics-btn');
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = panel.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open);
+                    btn.textContent = open ? 'Cerrar' : 'Letra';
+                });
+            }
         });
         const rowEls = Array.from(document.querySelectorAll('.track-row'));
 
@@ -782,10 +998,11 @@
         let activeParticles = [];
 
         const rainSets = {
-            0: ['🍹', '🍹', '🍹', '🍹', '🍹'],
-            1: ['🐝', '🐝', '🐝', '🐝', '🍯'],
-            2: ['🌻', '🌻', '🌻', '🌻', '☀️'],
-            3: ['💔', '💔', '💔', '💔', '🧳']
+            0: ['📸', '📸', '📸', '📸', '🌙'],
+            1: ['🍹', '🍹', '🍹', '🍹', '☀️'],
+            2: ['😎', '😎', '😎', '😎', '🔥'],
+            3: ['💔', '💔', '💔', '💔', '🧳'],
+            4: ['🔁', '🔁', '🔁', '🔁', '❤️']
         };
 
         function clearFloatingParticles() {
