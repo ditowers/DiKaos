@@ -1076,6 +1076,10 @@ Eso no me lo esperaba.` },
         // desde los eventos reales del audio (play/pause/ended).
         const audio = new Audio();
         audio.preload = 'auto';
+        // iOS/CarPlay: el elemento debe estar en el DOM pa' que Now Playing coja título y portada
+        audio.setAttribute('playsinline', '');
+        audio.style.display = 'none';
+        document.body.appendChild(audio);
 
         let currentIndex = -1;
         let rafId = null;
