@@ -1174,16 +1174,19 @@ Eso no me lo esperaba.` },
             if (!('mediaSession' in navigator) || currentIndex < 0) return;
             const t = tracks[currentIndex];
             // CarPlay/iOS: artwork con URL absoluta y tamaño real
-            const art = new URL(t.cover, window.location.href).href;
+            const base = t.cover.replace(/\.jpg$/, '');
+            const abs = (p) => new URL(p, window.location.href).href;
             navigator.mediaSession.metadata = new MediaMetadata({
                 title: t.name,
                 artist: 'DiTowers',
                 album: 'DiKaos',
                 artwork: [
-                    { src: art, sizes: '1080x1080', type: 'image/jpeg' },
-                    { src: art, sizes: '512x512', type: 'image/jpeg' }
+                    { src: abs(base + '-512.png'), sizes: '512x512', type: 'image/png' },
+                    { src: abs(base + '-256.png'), sizes: '256x256', type: 'image/png' },
+                    { src: abs(t.cover), sizes: '1080x1080', type: 'image/jpeg' }
                 ]
             });
+            document.title = t.name + ' — DiTowers · DiKaos';
             updatePositionState();
         }
 
@@ -1242,6 +1245,7 @@ Eso no me lo esperaba.` },
             progressKnob.style.left = '0%';
             playerEl.classList.add('has-track');
 
+            updateMediaSession();
             audio.src = t.src;
             audio.load();
             updateMediaSession();
