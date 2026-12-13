@@ -313,8 +313,9 @@
         .form-message { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 0.85rem; display: none; }
         .form-message.success { display: block; background: rgba(34, 140, 74, 0.16); border: 1px solid rgba(74, 205, 127, 0.45); color: #7be2a0; }
 
-        /* ===== BEATMAKERS ===== */
+        /* ===== BEATMAKERS (oculto hasta que el beatmaker le da click) ===== */
         .beatmakers {
+            display: none;
             padding: 48px 0 8px;
             border-top: 1px solid var(--line);
             margin-top: 48px;
@@ -1435,6 +1436,16 @@ Eso no me lo esperaba.` },
             messageEl.className = 'form-message success';
             window.location.href = 'mailto:paralasreferencias@gmail.com?subject=' + subject + '&body=' + body;
         }
+
+        // ===== BEATMAKERS: se revela solo al darle click =====
+        document.querySelectorAll('a[href="#beatmakers"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                var sec = document.getElementById('beatmakers');
+                sec.style.display = 'block';
+                sec.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
     </script>
 </body>
 </html>
